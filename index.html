@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Романтика 💕</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: linear-gradient(160deg, #1a0a2e 0%, #3d0c5e 50%, #6b1c7d 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  overflow: hidden;
+}
+
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15)} }
+@keyframes rain { 0%{transform:translateY(-60px);opacity:1} 100%{transform:translateY(110vh);opacity:0} }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+@keyframes twinkle { 0%,100%{opacity:0.15} 50%{opacity:1} }
+@keyframes flicker { 0%,100%{transform:rotate(-4deg) scaleY(1)} 50%{transform:rotate(4deg) scaleY(1.12)} }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes glow { 0%,100%{filter:drop-shadow(0 0 10px #ff4d8f)} 50%{filter:drop-shadow(0 0 32px #ff4d8f)} }
+@keyframes burst { 0%{opacity:1;transform:translate(-50%,-50%) scale(.3)} 100%{opacity:0;transform:translate(-50%,-50%) scale(2)} }
+
+.star {
+  position: fixed;
+  width: 2px; height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle var(--d) ease-in-out infinite;
+  animation-delay: var(--dl);
+}
+
+.rh {
+  position: fixed;
+  top: -60px;
+  left: var(--x);
+  font-size: var(--fs);
+  animation: rain var(--dur) linear forwards;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.scene {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.label {
+  color: #ffb3d4;
+  font-size: 12px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  opacity: .65;
+  margin-bottom: 16px;
+}
+
+.heart {
+  font-size: 86px;
+  display: inline-block;
+  animation: pulse 1.8s ease-in-out infinite, glow 2.4s ease-in-out infinite;
+  cursor: pointer;
+  user-select: none;
+  line-height: 1;
+}
+
+.divider {
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #ff80b3, transparent);
+  margin: 18px 0;
+}
+
+.message {
+  color: #ffc9e8;
+  font-size: 20px;
+  line-height: 1.7;
+  text-shadow: 0 0 14px #ff4d8f55;
+  animation: fadeIn .6s ease;
+  width: 320px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poem {
+  color: #e8a8cc;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.9;
+  margin-top: 12px;
+  opacity: .85;
+  animation: fadeIn .9s ease;
+  width: 300px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: pre-line;
+}
+
+.petals {
+  font-size: 20px;
+  letter-spacing: 8px;
+  margin-top: 12px;
+  animation: float 3s ease-in-out infinite;
+  opacity: .7;
+}
+
+.btns {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,120,180,0.45);
+  color: #ffc9e8;
+  padding: 9px 22px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: Georgia, serif;
+  transition: all .2s;
+}
+.btn:hover { background: rgba(255,80,150,0.3); transform: scale(1.06); }
+.btn:active { transform: scale(.97); }
+
+.candles {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+.candle { display: flex; flex-direction: column; align-items: center; margin: 0 10px; }
+.flame {
+  width: 10px; height: 18px;
+  background: #ffd700;
+  border-radius: 50% 50% 40% 40%;
+  filter: drop-shadow(0 0 7px #ff9900);
+  animation: flicker 1s ease-in-out infinite;
+  animation-delay: var(--fd);
+  transform-origin: bottom center;
+}
+.wick { width: 1px; height: 8px; background: #555; }
+.wax { width: 14px; height: var(--wh); background: linear-gradient(to bottom,#f5e6c8,#dbbf84); border-radius: 2px; }
+
+.counter {
+  color: rgba(255,180,220,.4);
+  font-size: 12px;
+  margin-top: 14px;
+  letter-spacing: 1px;
+}
+
+.burst-el {
+  position: fixed;
+  font-size: 24px;
+  pointer-events: none;
+  z-index: 99;
+  animation: burst .65s ease-out forwards;
+  animation-delay: var(--bd);
+}
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="label">✦ для тебя ✦</div>
+  <div class="heart" onclick="clickHeart(event)">❤️</div>
+  <div class="divider"></div>
+  <div class="message" id="msg">Нажми на сердце ✨</div>
+  <div class="poem" id="poem"> </div>
+  <div class="petals">🌸 🌹 🌸</div>
+  <div class="btns">
+    <button class="btn" onclick="next()">💌 Послание</button>
+    <button class="btn" id="rainBtn" onclick="toggleRain()">🌧️ Дождь сердец</button>
+  </div>
+  <div class="candles">
+    <div class="candle"><div class="flame" style="--fd:0s"></div><div class="wick"></div><div class="wax" style="--wh:48px"></div></div>
+    <div class="candle"><div class="flame" style="--fd:.3s"></div><div class="wick"></div><div class="wax" style="--wh:36px"></div></div>
+    <div class="candle"><div class="flame" style="--fd:.6s"></div><div class="wick"></div><div class="wax" style="--wh:60px"></div></div>
+    <div class="candle"><div class="flame" style="--fd:.2s"></div><div class="wick"></div><div class="wax" style="--wh:42px"></div></div>
+    <div class="candle"><div class="flame" style="--fd:.5s"></div><div class="wick"></div><div class="wax" style="--wh:50px"></div></div>
+  </div>
+  <div class="counter" id="counter"> </div>
+</div>
+
+<script>
+const msgs = [
+  "Ты — моя самая любимая история...",
+  "С тобой даже тишина звучит нежно 🌙",
+  "Ты делаешь этот мир теплее ✨",
+  "Каждый момент рядом с тобой — подарок 🌹",
+  "Ты — причина моей улыбки сегодня 💫",
+  "Моё сердце бьётся быстрее, когда ты рядом 💕",
+  "Ты свет в конце самого длинного дня 🕯️",
+  "С тобой хочется оставаться вечно...",
+];
+
+const poems = [
+  "Твои глаза — как звёзды в ночи,\nв них тону я снова и снова...",
+  "Ты пришла — и стало светлее,\nкак будто зажгли тысячу свечей.",
+  "Каждый вдох рядом с тобой —\nэто маленькое счастье.",
+  "Я ищу слова, но нахожу\nтолько одно — ты.",
+  "Время замирает, когда ты смеёшься.\nЯ бы остановил его навсегда.",
+  "Ты — мой самый любимый звук,\nмоя самая тёплая мысль.",
+  "В самый тихий вечер\nя думаю только о тебе.",
+  "Ты — мой дом. Где бы я ни был.",
+];
+
+let i = 0, clickCount = 0, raining = false, rainInterval = null;
+const icons = ['❤️','💖','💕','💗','💓','🌸','✨','💝'];
+
+// Звёзды
+for (let s = 0; s < 70; s++) {
+  const el = document.createElement('div');
+  el.className = 'star';
+  el.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${1.5+Math.random()*3}s;--dl:${Math.random()*5}s`;
+  document.body.appendChild(el);
+}
+
+function spawnHeart() {
+  const h = document.createElement('div');
+  h.className = 'rh';
+  h.textContent = icons[Math.floor(Math.random() * icons.length)];
+  h.style.cssText = `--x:${Math.random()*98}%;--fs:${16+Math.random()*20}px;--dur:${2.5+Math.random()*2.5}s`;
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 5500);
+}
+
+// Редкий фоновый дождь всегда
+setInterval(() => spawnHeart(), 1600);
+
+function toggleRain() {
+  raining = !raining;
+  document.getElementById('rainBtn').textContent = raining ? '⏹ Остановить' : '🌧️ Дождь сердец';
+  if (raining) {
+    for (let k = 0; k < 10; k++) setTimeout(spawnHeart, k * 100);
+    rainInterval = setInterval(spawnHeart, 220);
+  } else {
+    clearInterval(rainInterval);
+  }
+}
+
+function setContent(msg, poem) {
+  const m = document.getElementById('msg');
+  const p = document.getElementById('poem');
+  m.style.animation = 'none'; m.offsetHeight;
+  m.textContent = msg;
+  m.style.animation = 'fadeIn .5s ease';
+  p.style.animation = 'none'; p.offsetHeight;
+  p.textContent = poem;
+  p.style.animation = 'fadeIn .9s ease';
+}
+
+function clickHeart(e) {
+  i = (i + 1) % msgs.length;
+  setContent(msgs[i], poems[i]);
+  clickCount++;
+  document.getElementById('counter').textContent = `❤️ нажато ${clickCount} раз`;
+  for (let k = 0; k < 7; k++) {
+    const b = document.createElement('div');
+    b.className = 'burst-el';
+    b.textContent = icons[Math.floor(Math.random() * icons.length)];
+    const angle = (k / 7) * Math.PI * 2;
+    const r = 45 + Math.random() * 35;
+    b.style.cssText = `left:${e.clientX + Math.cos(angle)*r}px;top:${e.clientY + Math.sin(angle)*r}px;--bd:${k*55}ms`;
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 900);
+  }
+}
+
+function next() {
+  i = (i + 1) % msgs.length;
+  setContent(msgs[i], poems[i]);
+}
+</script>
+</body>
+</html>
